@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Digital Clock</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      transition: background-color 1s ease;
+    }
+
+    .clock-container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 25px;
+      padding: 50px 80px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      color: white;
+    }
+
+    .clock {
+      font-size: 70px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+      transition: color 0.8s ease;
+    }
+
+    .date {
+      font-size: 20px;
+      opacity: 0.8;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      color: white;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="clock-container">
+    <h1 class="clock">00:00:00</h1>
+    <p class="date">Loading date...</p>
+    <audio src="./ticking-clock.mp3" preload="auto"></audio>
+  </div>
+
+  <footer>⏰ Modern Clock by Maria</footer>
+
+  <script>
+    const clock = document.querySelector('.clock');
+    const dateElement = document.querySelector('.date');
+    const sound = document.querySelector('audio');
+    const body = document.body;
+
+    setInterval(() => {
+      const now = new Date();
+
+      const timeOptions = {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      };
+
+      const dateOptions = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      };
+
+      clock.textContent = now.toLocaleTimeString('en-US', timeOptions);
+      dateElement.textContent = now.toLocaleDateString('en-US', dateOptions);
+
+      // Gentle gradient change
+      const r = Math.floor(Math.random() * 255);
+      const g = Math.floor(Math.random() * 255);
+      const b = Math.floor(Math.random() * 255);
+      body.style.background = `linear-gradient(135deg, rgb(${r},${g},${b}), rgb(${b},${r},${g}))`;
+
+      // Change text color slightly
+      clock.style.color = `rgb(${255 - r}, ${255 - g}, ${255 - b})`;
+
+      sound.play();
+    }, 1000);
+  </script>
+
+</body>
+</html>
